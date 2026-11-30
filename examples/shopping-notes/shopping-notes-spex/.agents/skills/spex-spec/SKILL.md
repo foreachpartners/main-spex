@@ -121,7 +121,7 @@ contract: single
 
 ## Step 5 — Point to the next skill
 
-After the specs are written, offer to draft each one's contract: run `spex-contract <spec-id>` with the spec's `id`. Note that it is better to start a new chat first to save context.
+After the specs are written, offer to draft each one's contract: run `spex-contract <spec-id>` with the spec's `id`.
 
 Follow the `writing-style` rule read in Step 1.
 

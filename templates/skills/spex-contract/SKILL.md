@@ -133,7 +133,7 @@ A Figma frame takes the mockup link's place: `https://figma.com/file/shopping-no
 
 ## Step 6 — Point to the next skill
 
-After the contract is written, offer to plan the implementation: run `spex-plan <spec-id>` with the spec's `id`. Note that it is better to start a new chat first to save context.
+After the contract is written, offer to plan the implementation: run `spex-plan <spec-id>` with the spec's `id`.
 
 Follow the project's writing style: imperative and directive, clarity over brevity, brevity over all else. No filler, hedging, motivational, or apologetic phrasing.
 

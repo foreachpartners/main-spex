@@ -13,7 +13,7 @@ Main spex, or spex for short, is built on four simple pieces:
 
 ## Specification
 
-`specs/` is the single source of truth for how the framework, the CLI, and the skills behave, written as specs (description + acceptance criteria). Consult them before changing behavior, and keep them in sync when behavior changes. Also on changes update if needed `docs/tutorial.md` and `examples/shopping-notes`.
+`specs/` is the single source of truth for how the framework, the CLI, and the skills behave, written as specs (description + acceptance criteria). Consult them before changing behavior, and keep them in sync when behavior changes. Also on changes update if needed `docs/tutorial.md` and `examples/shopping-notes`; after changing anything `spex update` writes (templates, skills, schemas, the rules the example uses, the CLI version), run `just sync-example`, which `tests/example_sync.rs` enforces.
 
 ## Quick commands
 
@@ -26,6 +26,7 @@ just check-docs # dprint check (md/yaml/json)
 just check-fmt  # Check formatting of everything (check-docs + cargo fmt --check)
 just install    # Reinstall cli
 just help       # spex --help
+just sync-example # Run `spex update` in examples/shopping-notes with the local build
 ```
 
 ## Project structure
@@ -108,6 +109,7 @@ tests/                         Integration tests that build and run the spex bin
   hidden_content.rs            Test that templates, docs and examples hide nothing from reviewers (invisible characters, blank-line padding), not tied to a command
   specs_library.rs             Test that specs library entries are valid specs named by their id, not tied to a command
   rules_library.rs             Test that rules library entries are valid rules named by their id, synced with upstream and passing the `spex check` conformance checks, not tied to a command
+  example_sync.rs              Test that examples/shopping-notes matches what `spex update` writes, not tied to a command
 ```
 
 Unit tests live next to the code they cover as `*_test.rs` files. End-to-end

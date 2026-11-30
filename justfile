@@ -24,3 +24,6 @@ install:
 
 help:
     spex --help
+
+sync-example:
+    cd examples/shopping-notes/shopping-notes-spex && cargo run -q --manifest-path ../../../Cargo.toml -- update

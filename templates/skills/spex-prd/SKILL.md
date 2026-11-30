@@ -53,7 +53,7 @@ The step is done when the user confirms a shared understanding and every require
 
 ## Step 4 — Point to the next skill
 
-After the PRD is written, offer to break its capabilities into specs: run `spex-spec from prd`. Note that it is better to start a new chat first to save context.
+After the PRD is written, offer to break its capabilities into specs: run `spex-spec from prd`.
 
 ---
 
