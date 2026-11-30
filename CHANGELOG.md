@@ -2,6 +2,10 @@
 
 Public-facing and major changes to spex, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match `Cargo.toml` (`cli_version` in `spex.yaml`). `spex update` prints the entries newer than the version it's updating from.
 
+## [0.39.0] - Unreleased
+
+- Changed the `spex-assembly-line` skill to run the rule and spec reviews in parallel and their fixes one after the other, rerunning the reviews only after substantial fixes. Also limited review reruns to substantial changes. This speeds up the overall execution of the `spex-assembly-line` skill.
+
 ## [0.38.0] - 2026-11-24
 
 - **Breaking**: Changed spec annotations from `@spec <kind>` to `spec:<kind>` and the commit tag from `@spec` to `spec:ref`, so quoting them in a commit, pull request, issue or chat no longer mentions a GitHub user; rewrite existing annotations (see the migration guide).
