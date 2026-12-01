@@ -3,11 +3,13 @@ title: Dependencies rules
 sync_with_upstream: true
 description: >-
   Floating version ranges resolve to different code across environments, breaking
-  reproducibility and inviting surprise upgrades, and an abandoned dependency becomes
-  code the project must replace.
+  reproducibility and inviting surprise upgrades, an abandoned dependency becomes
+  code the project must replace, and a version published days ago may be a compromised
+  release that security scanners and maintainers have not caught and pulled yet.
 acceptance_criteria:
   - "MUST pin every dependency to an exact, fixed version, not a range or floating specifier (`^`, `~`, `*`, `latest`, x-ranges, or comparators)"
-  - "MUST use the latest stable version of a dependency when adding or updating it"
+  - "MUST set a minimum release age (dependency cooldown) of at least 7 days in the config of each package manager the package uses, committed with the project"
+  - "MUST use the latest stable version of a dependency that the minimum release age allows when adding or updating it"
   - "SHOULD choose well-maintained dependencies unlikely to be deprecated, judged by popularity, maintenance history, and company backing"
 checks:
   - name: cargo-floating-version
@@ -24,6 +26,12 @@ checks:
     include:
       - "**/package.json"
     severity: error
+  - name: min-release-age
+    description: npm, pnpm and Cargo must hold back versions published less than 7 days ago
+    type: script
+    run: per-package
+    script: min-release-age.sh
+    severity: error
 examples:
   avoid: |
     # Cargo.toml
@@ -33,6 +41,9 @@ examples:
     // package.json
     "react": "^19.0.0"
     "vite": "latest"
+
+    # .npmrc (no min-release-age, or one under 7 days)
+    min-release-age=1
   prefer: |
     # Cargo.toml
     serde = "=1.0.228"
@@ -41,3 +52,13 @@ examples:
     // package.json
     "react": "19.2.7"
     "vite": "8.0.16"
+
+    # .npmrc (days)
+    min-release-age=7
+
+    # pnpm-workspace.yaml (minutes)
+    minimumReleaseAge: 10080
+
+    # .cargo/config.toml
+    [registry]
+    global-min-publish-age = "7 days"
