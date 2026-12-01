@@ -7,6 +7,7 @@ A spec, defined in [glossary.md](../../docs/glossary.md), lives at `specs/<spec-
 - MUST name the file `<spec-id>.yaml`, whatever its nesting under `specs/`.
 - MUST follow `schemas/spec-id.schema.json` for the `id`: lowercase letters, digits and hyphens only, at most 50 characters.
 - MUST have the required fields `id`, `title`, `description`, `acceptance_criteria`, `packages`, and `contract`.
+- MUST state in `description` why the capability exists, the goal it serves, and the non-obvious decisions behind it with their reasons, focusing on why rather than repeating its acceptance criteria, so the description survives a change of criteria.
 - MUST have at least one acceptance criterion; a spec with an empty `acceptance_criteria` is a schema error.
 - MUST set `packages` to the `package_short_name`s of the packages that implement the capability, at least one; a spec with no `packages`, or an empty one, is a schema error.
 - MUST hold the spec's specifics in `acceptance_criteria`, ordered by RFC 2119 commitment level: `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`.

@@ -5,6 +5,7 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 ## [0.39.0] - Unreleased
 
 - Changed the `spex-assembly-line` skill to run the rule and spec reviews in parallel and their fixes one after the other, rerunning the reviews only after substantial fixes. Also limited review reruns to substantial changes. This speeds up the overall execution of the `spex-assembly-line` skill.
+- Changed the spec schema and the `spex-spec` skill to focus a spec's `description` on intent instead of summarizing its acceptance criteria.
 
 ## [0.38.0] - 2026-11-24
 

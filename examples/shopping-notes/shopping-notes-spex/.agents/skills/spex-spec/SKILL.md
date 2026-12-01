@@ -65,7 +65,8 @@ Draft each spec following the field rules in `<spex-dir>/schemas/spec.schema.jso
 - Set `blocked_by` only for specs that must be in place before this one can be implemented and their status is not `active`. Do not list a shared foundation that every capability rides on (e.g. the API surface), and never list an already-shipped or established spec. When nothing genuinely blocks the work, leave it absent.
 - Set `contract` to the contract coverage the spec needs: `single` (the migration default) — a single `spec:contract <spec-id>` annotation for the whole spec, usual for a normal API spec; `for-each-ac` — a `spec:contract <spec-id>#<ac-id>` annotation per acceptance criterion, when each criterion exposes its own contract surface that must be individually traced; `none` — no contract coverage, when the spec has no interface contract at all. The field is required.
 - Add a `coverage_ignore` entry `{layer: test, ac, reason}` after `contract` for an acceptance criterion that requires some behavior not to happen when no test can observe that absence in a meaningful way, so `spex-test` writes no placeholder test for it. For example, "must not check any downstream dependency when responding to `GET /health`": a test sees only the response, which a handler that does check would return too. Give a `reason` in one short clause saying why no meaningful test exists. Never add one for a criterion that merely takes effort to test or that the user didn't ask you to change; when unsure whether a test could prove it, ask the user.
-- Keep `description` short, simple, and concrete: a general summary of the capability and who or what is affected. Do not restate specifics already covered by `acceptance_criteria`, and leave the step-by-step implementation to the plan.
+- Write `description` as the spec's intent, not its summary: the goal it serves and the non-obvious decisions behind it, each with its reason, in 1–4 sentences. Focus on why, not on repeating `acceptance_criteria`, and leave the step-by-step implementation to the plan or the agent. When the capability explains itself, one sentence of purpose is enough.
+- When the reason behind a decision is not in the source, the PRD or the user's answers, ask for it in Step 2 instead of guessing, and put your inferred reason to the user as a recommendation.
 - Add `examples` only when a request/response, payload, or usage snippet clarifies the capability better than prose. Key each entry with a short label (e.g. `request`, `response`).
 
 ## Step 4 — Write, then offer edits
@@ -73,9 +74,10 @@ Draft each spec following the field rules in `<spex-dir>/schemas/spec.schema.jso
 For each drafted or edited spec:
 
 1. Write it to `<spex-dir>/specs/<spec-id>.yaml` — the filename must equal the `<spec-id>`. Use literal block scalars for multi-paragraph `description`. When editing an existing spec, change only what the user asked for and leave every other field, its ordering, and formatting untouched.
-2. Validate the result against `<spex-dir>/schemas/spec.schema.json`.
-3. Tell the user the path you wrote (or the diff you applied, for an edit) and ask whether they want to change anything further. Apply any requested edits in place.
-4. When `packages` lists more than one package (for example `frontend` and `api`), name each in its acceptance criteria as shown in the example. For a single-package spec, omit the package name from acceptance criteria — it's already redundant with `packages`.
+2. Check the `description`: compare it sentence by sentence with `acceptance_criteria` and drop or rewrite every sentence that only restates a criterion.
+3. Validate the result against `<spex-dir>/schemas/spec.schema.json`.
+4. Tell the user the path you wrote (or the diff you applied, for an edit) and ask whether they want to change anything further. Apply any requested edits in place.
+5. When `packages` lists more than one package (for example `frontend` and `api`), name each in its acceptance criteria as shown in the example. For a single-package spec, omit the package name from acceptance criteria — it's already redundant with `packages`.
 
 ## Example
 
@@ -85,8 +87,10 @@ Written to `specs/reset-password.yaml`:
 id: reset-password
 title: Let users reset a forgotten password
 description: >-
-  Lets a user who forgot their password regain access by requesting a reset
-  link by email and choosing a new password.
+  Lets a user who forgot their password get back into their account without
+  contacting support. The link is short-lived and single-use, and the request
+  never reveals whether an email is registered, because a reset flow is the
+  easiest place to take over an account or learn who has one.
 acceptance_criteria:
   - id: send-reset-link
     must: "send a reset link to the account's email in the `api` when the user requests a reset with a registered email"

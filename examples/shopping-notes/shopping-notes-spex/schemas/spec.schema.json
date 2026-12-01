@@ -15,7 +15,7 @@
     },
     "description": {
       "type": "string",
-      "description": "Short, concrete summary of the capability: the problem it solves and who or what is affected. General only — leave the specifics to acceptance_criteria and the step-by-step implementation to plan.md.",
+      "description": "The spec's intent, not its summary: the goal it serves and the non-obvious decisions behind it, each with its reason, in 1–4 sentences. Focus on why, not on repeating acceptance_criteria; leave the step-by-step implementation to plan.md or the agent. A self-explanatory capability gets a one-sentence purpose.",
       "minLength": 1
     },
     "acceptance_criteria": {
@@ -135,7 +135,7 @@
     {
       "id": "place-pizza-order",
       "title": "Allow customers to place an order from their cart",
-      "description": "Lets authenticated shoppers turn their cart into a paid order.",
+      "description": "Lets a shopper commit to what is in their cart, so the shop only starts preparing an order it has been paid for. Payment is captured before confirmation rather than after delivery, because unpaid orders waste kitchen time the shop cannot recover.",
       "acceptance_criteria": [
         {
           "id": "order-requires-items",
