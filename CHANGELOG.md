@@ -2,7 +2,7 @@
 
 Public-facing and major changes to spex, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match `Cargo.toml` (`cli_version` in `spex.yaml`). `spex update` prints the entries newer than the version it's updating from.
 
-## [0.39.0] - Unreleased
+## [0.39.0] - 2026-12-01
 
 - Changed the `spex-assembly-line` skill to run the rule and spec reviews in parallel and their fixes one after the other, rerunning the reviews only after substantial fixes. Also limited review reruns to substantial changes. This speeds up the overall execution of the `spex-assembly-line` skill.
 - Changed the spec schema and the `spex-spec` skill to focus a spec's `description` on intent instead of summarizing its acceptance criteria.
