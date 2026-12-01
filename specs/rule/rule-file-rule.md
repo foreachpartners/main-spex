@@ -7,6 +7,7 @@ A rule, defined in [glossary.md](../../docs/glossary.md), lives at `rules/<rule-
 - MUST name the file `<rule-id>.yaml`, whatever its nesting under `rules/`.
 - MUST follow `schemas/rule-id.schema.json` for the `id`: lowercase letters, digits and hyphens only, at most 50 characters.
 - MUST have the required fields `id`, `title`, `description`, and `acceptance_criteria`.
+- MUST state in `description` what the rule protects against and the non-obvious decisions behind it with their reasons, focusing on why rather than repeating its acceptance criteria.
 - MUST hold the individual rules in `acceptance_criteria`, ordered `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, `MAY`, each criterion a string starting with that commitment.
 - MUST apply a rule package-wide, not per feature, once a package opts into it by listing it in `rules` in `spex.yaml`.
 - MUST keep a rule the project holds that is also in the [rules library](rules-library-rule.md) in sync from the library, with its scripts, on `spex update`, unless it sets `sync_with_upstream: false`; an unset `sync_with_upstream` defaults to `true`.

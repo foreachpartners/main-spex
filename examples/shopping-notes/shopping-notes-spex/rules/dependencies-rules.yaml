@@ -3,9 +3,8 @@ title: Dependencies rules
 sync_with_upstream: true
 description: >-
   Floating version ranges resolve to different code across environments, breaking
-  reproducibility and inviting surprise upgrades. Pin every dependency to an exact,
-  latest stable version, and prefer well-maintained dependencies unlikely to be
-  deprecated.
+  reproducibility and inviting surprise upgrades, and an abandoned dependency becomes
+  code the project must replace.
 acceptance_criteria:
   - "MUST pin every dependency to an exact, fixed version, not a range or floating specifier (`^`, `~`, `*`, `latest`, x-ranges, or comparators)"
   - "MUST use the latest stable version of a dependency when adding or updating it"

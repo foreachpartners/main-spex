@@ -68,7 +68,7 @@ Pre-fill every field you can from the source and existing context. Then ask the 
 Follow the field rules in `<spex-dir>/schemas/rule.schema.json` and use its `examples` as the model for the YAML you write. Key points while drafting:
 
 - `id` must convey the convention so it reads without opening the rule. It should be unique enough so that global search will find no other matches, prefer two or more words with dash as it's unlikely to match anything.
-- Keep `description` short, simple, and concrete: a general summary of the rule and what it protects against. Do not restate individual rules already covered by `acceptance_criteria`.
+- Write `description` as the rule's intent, not its summary: what it protects against and the non-obvious decisions behind it, each with its reason, in 1–4 sentences. Focus on why, not on repeating `acceptance_criteria`. When the rule explains itself, one sentence of purpose is enough.
 - Write `acceptance_criteria` as verifiable statements, each beginning with a commitment level, ordered MUST, MUST NOT, SHOULD, SHOULD NOT, MAY. A rule is a global rule that always applies, so its criteria carry no implementation checkbox.
 - Keep each criterion provable by an automated check or by AI inspection.
 - Add the reason to a criterion whose why is not obvious from the statement (a common mistake, hidden platform behavior, a trade-off) as a trailing clause, e.g. `MUST use UUID v7 for sortable keys, so inserts append to the end of the key index`. Leave it out when the statement explains itself.

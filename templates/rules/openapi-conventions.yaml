@@ -2,7 +2,9 @@ id: openapi-conventions
 title: OpenAPI conventions
 sync_with_upstream: true
 description: >-
-  The OpenAPI document is the contract that clients and servers must follow. It follows the
+  The OpenAPI document is the one contract clients and servers build against, so it must be
+  predictable across services and complete enough to generate code and docs from without reading
+  the server. It follows the
   Zalando RESTful API guidelines (https://opensource.zalando.com/restful-api-guidelines/) loosely:
   where a criterion below differs, the criterion wins.
 acceptance_criteria:
