@@ -821,6 +821,51 @@ fn check_errors_on_a_blank_line_between_spec_keys_but_not_inside_a_value() {
     );
 }
 
+const CRITERION_DATA: &str = "    data:
+      empty: {}
+      null: any
+      outer:
+        inner:
+          1: text
+          2: [a, 3, true, 1.5, ~]
+";
+
+#[test]
+fn check_accepts_free_form_criterion_data_only_before_is_done() {
+    let (_temp_dir, project) = temp_project(&dummy_project_fixture());
+    let spec_path = project.join("dummy-project-spex/specs/planned-one.yaml");
+    let spec = fs::read_to_string(&spec_path).expect("read spec");
+
+    fs::write(
+        &spec_path,
+        spec.replace(
+            "    is_done: false\n",
+            &format!("{CRITERION_DATA}    is_done: false\n"),
+        ),
+    )
+    .expect("write spec with data before is_done");
+    let before = report_text(&run_spex(&project, &["check"], "").stdout);
+    assert!(
+        !before.contains("spex-internal-conformance"),
+        "criterion data before is_done was reported\n{before}",
+    );
+
+    fs::write(
+        &spec_path,
+        spec.replace(
+            "    is_done: false\n",
+            &format!("    is_done: false\n{CRITERION_DATA}"),
+        ),
+    )
+    .expect("write spec with data after is_done");
+    let after = report_text(&run_spex(&project, &["check"], "").stdout);
+    assert!(
+        after.contains("error  spex-internal-conformance/property-order")
+            && !after.contains("spex-internal-conformance/spec-files-conform"),
+        "criterion data after is_done was not reported as out of order only\n{after}",
+    );
+}
+
 #[test]
 fn check_dummy_project_matches_expected() {
     let temp_dir = tempdir().expect("create temp dir");

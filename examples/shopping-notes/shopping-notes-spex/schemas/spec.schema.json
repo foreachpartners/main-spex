@@ -53,6 +53,9 @@
             "description": "The criterion text for an optional behavior.",
             "minLength": 1
           },
+          "data": {
+            "description": "Optional details of the criterion, for example structured data with deep nesting."
+          },
           "is_done": {
             "type": "boolean",
             "description": "Whether this criterion is actually done. Optional; omitting it counts as true. `spex-spec` sets it false on every criterion of a newly authored spec; `spex-test` clears it (removes the field) once `spex coverage` shows the criterion fully impl+test traced. `spex check` requires every criterion true (or absent) before a spec's status can be active."

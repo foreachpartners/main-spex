@@ -271,6 +271,29 @@ fn specs_output_is_a_valid_yaml_list_that_jq_reads() {
 }
 
 #[test]
+fn specs_prints_criterion_data_whole() {
+    let (_temp_dir, project) = temp_project(&dummy_project_fixture());
+    let spec_path = project.join("dummy-project-spex/specs/planned-one.yaml");
+    let spec = fs::read_to_string(&spec_path).expect("read spec");
+    fs::write(
+        &spec_path,
+        spec.replace(
+            "    is_done: false\n",
+            "    data:\n      empty: {}\n      cases:\n        nested:\n          - [a, 3, true]\n    is_done: false\n",
+        ),
+    )
+    .expect("write spec with criterion data");
+
+    let specs = run_spex(&project, &["specs", "--id", "planned-one"], "");
+
+    assert!(specs.status.success(), "{specs:?}");
+    assert_eq!(
+        queried_by_jq(&project, &specs.stdout, ".[0].acceptance_criteria[0].data"),
+        json!({"empty": {}, "cases": {"nested": [["a", 3, true]]}}),
+    );
+}
+
+#[test]
 fn specs_output_flag_writes_file_matching_stdout() {
     let temp_dir = tempdir().expect("create temp dir");
     let project = temp_dir.path().join("proj");
