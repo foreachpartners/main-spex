@@ -10,6 +10,7 @@ description: >-
 acceptance_criteria:
   - "MUST use Conventional Commits format `<type>[optional scope]: <description>` with an optional body separated by a blank line"
   - "MUST tag a commit related to a spec with `spec:ref <Spec ID>[#<AC ID>][, <Spec ID>[#<AC ID>]]` in the description or body"
+  - "MUST reference a single acceptance criterion of a spec as `<Spec ID>#<AC ID>`, and only the bare `<Spec ID>` when the commit covers more than one acceptance criterion of that spec"
 checks:
   - name: commit-conventional-format
     description: Recent commits must follow the Conventional Commits subject format
@@ -27,7 +28,7 @@ examples:
   subject: |
     style: format md files
     feat(ui): list available pizzas spec:ref list-pizza-menu
-    fix(cart): reject negative quantities spec:ref cart-add-item, cart-validate
+    fix(cart): reject negative quantities spec:ref cart-add-item#positive-quantity, cart-validate#quantity-range
     feat(orders): set status on order creation spec:ref place-pizza-order#created-order-status
   spec_ids_in_description: |
     feat(ui): list available pizzas spec:ref list-pizza-menu

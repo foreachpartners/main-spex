@@ -70,14 +70,14 @@ The most important principles, guiding every change beyond what rules and specs 
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>[optional scope]: <description>`, with an optional body separated by a blank line. See `rules/commit-message-format.yaml`.
 
-Tag every spec-related commit with its ID(s) using `spec:ref <Spec ID>[#<AC ID>][, <Spec ID>[#<AC ID>]]`.
+Tag every spec-related commit with its ID(s) using `spec:ref <Spec ID>[#<AC ID>][, <Spec ID>[#<AC ID>]]`. Reference a single acceptance criterion as `<Spec ID>#<AC ID>`; use the bare `<Spec ID>` only when the commit covers more than one acceptance criterion of that spec.
 
 Examples:
 
 ```
 style: format md files
 feat(ui): list available pizzas spec:ref list-pizza-menu
-fix(cart): reject negative quantities spec:ref cart-add-item, cart-validate
+fix(cart): reject negative quantities spec:ref cart-add-item#positive-quantity, cart-validate#quantity-range
 feat(orders): set status on order creation spec:ref place-pizza-order#created-order-status
 ```
 

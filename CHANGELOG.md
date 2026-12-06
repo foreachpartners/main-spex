@@ -5,6 +5,7 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 ## [0.40.0] - Unreleased
 
 - Added an optional `data` field to acceptance criteria for details of the criterion, for example structured data with deep nesting.
+- Changed the commit message format rule to reference a single acceptance criterion as `<Spec ID>#<AC ID>`, keeping the bare spec ID for a commit that covers several criteria of one spec.
 
 ## [0.39.0] - 2026-12-01
 
