@@ -47,14 +47,10 @@ If the Test agent reports a failure it couldn't resolve, stop here and go to Rep
 
 ## Report
 
-Summarize the run:
+Report the outcome, not the steps:
 
-- What the Implement agent implemented and what the Test agent covered.
-- Each pass, the Rule and Spec review agents' findings, and what each Fix agent fixed.
-- Whether the loop finished clean, or hit the 3-pass cap with findings still open, per axis.
-- Any stop by a Fix agent that ended the run.
-- Whether the Test agent finished cleanly or reported an unresolved failure.
-- Minor problems, and major ones a small change can fix, that any agent reported.
+- Whether the job is done, or what remains open: residual findings, a stop by a Fix agent, or an unresolved Test failure.
+- Anything changed outside the requested scope.
 
 ---
 
