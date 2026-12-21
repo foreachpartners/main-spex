@@ -23,6 +23,7 @@ acceptance_criteria:
   - "SHOULD keep an aggregate small, only the entities and value objects that must change together to satisfy an invariant"
   - "SHOULD change one aggregate per transaction, updating other aggregates afterwards, so each aggregate stays its own consistency boundary"
   - "SHOULD put domain logic on the entity or value object it belongs to, and only logic that fits none of them into a stateless domain service named after the domain operation, to avoid an anemic model"
+  - "SHOULD wrap a collection in its own domain type, named as the plural of its element or by its domain term (Chapters, Loans, Shelf), once the domain enforces a rule over the collection as a whole (a limit, uniqueness, an order, lookup by identity), so that one type owns the rule; a collection with no such rule stays a plain collection"
 examples:
   value_object: |
     #[derive(Clone, PartialEq, Eq)]
@@ -74,6 +75,20 @@ examples:
     impl PartialEq for Book {
         fn eq(&self, other: &Self) -> bool {
             self.id == other.id
+        }
+    }
+  collection: |
+    struct Loans(Vec<Loan>);
+    impl Loans {
+        fn add(&mut self, loan: Loan) -> Result<(), LoanError> {
+            if self.0.len() >= BORROW_LIMIT {
+                return Err(LoanError::LimitReached);
+            }
+            if self.0.iter().any(|held| held.book_id() == loan.book_id()) {
+                return Err(LoanError::AlreadyBorrowed);
+            }
+            self.0.push(loan);
+            Ok(())
         }
     }
   domain_service: |
