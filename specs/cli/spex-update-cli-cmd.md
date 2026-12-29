@@ -6,7 +6,7 @@ Syncs the project's spex files with the latest versions shipped in the installed
 
 - MUST fail when no `spex.yaml` is found: it updates an initialized project only, so `spex init` runs first.
 - MUST rewrite a framework skill already present locally only when its `metadata.sync-with-upstream` is not explicitly `false`; a skill that opts out keeps its local changes, so consumers can override a global skill.
-- MUST rewrite a synced skill's `SKILL.md` above its `# Project` marker and the skill's other bundled files, preserving everything from that marker onward and any files added to the skill folder. `# Project` is mark telling that above is managed by spex section, below user customized one.
+- MUST rewrite every bundled file of a synced skill, `SKILL.md` or reference, above its `# Project` marker, preserving everything from that marker onward and any files added to the skill folder. `# Project` is mark telling that above is managed by spex section, below user customized one.
 - MUST rewrite a bundled rule, and its scripts, already present locally only when it's set `sync_with_upstream: true` or absent which defaults to true; a local rule with `sync_with_upstream: false` is left untouched, so consumers can override a global rule.
 - MUST NOT deploy a bundled rule missing locally, so a deleted or never taken rule stays out of the project; a project takes a rule from the [rules library](../rule/rules-library-rule.md) with [`spex lib rules --copy`](spex-lib-cli-cmd.md).
 - MUST rewrite the managed section of the agent root's `AGENTS.md`, everything above the `# Project` marker, preserving everything from that marker onward.

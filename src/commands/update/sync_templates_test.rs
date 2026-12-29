@@ -363,6 +363,41 @@ mod tests_unit {
     }
 
     #[test]
+    fn sync_syncs_managed_section_of_skill_reference_preserving_project_data() {
+        let spex_dir = tempdir().expect("create spex dir");
+        scaffold(spex_dir.path(), spex_dir.path()).expect("scaffold");
+
+        for reference in [
+            "skills/spex/references/change-risk-assessment.md",
+            "skills/spex-create-pr/references/pull-request-template.md",
+            "skills/spex-plan/references/plan-example.md",
+        ] {
+            let local = spex_dir.path().join(AGENTS_DIRNAME).join(reference);
+            fs::write(
+                &local,
+                "stale managed content\n\n---\n\n# Project\n\nmy custom notes\n",
+            )
+            .expect("seed reference");
+
+            sync_templates(spex_dir.path(), spex_dir.path()).expect("sync");
+
+            let template = BUNDLED_TEMPLATES_DIR
+                .get_file(reference)
+                .expect("bundled reference")
+                .contents_utf8()
+                .expect("utf8 reference");
+            let managed = template
+                .split_once(PROJECT_SECTION_MARKER)
+                .map_or(template, |(managed, _)| managed);
+            assert_eq!(
+                fs::read_to_string(&local).expect("read reference"),
+                format!("{managed}{PROJECT_SECTION_MARKER}\n\nmy custom notes\n"),
+                "`{reference}`"
+            );
+        }
+    }
+
+    #[test]
     fn sync_preserves_skill_opted_out_of_sync_with_upstream() {
         let spex_dir = tempdir().expect("create spex dir");
         scaffold(spex_dir.path(), spex_dir.path()).expect("scaffold");

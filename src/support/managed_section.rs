@@ -13,12 +13,10 @@ pub fn replace_managed_section(template: &[u8], local: &str) -> Vec<u8> {
     let Some((_, preserved)) = split_project_section(local) else {
         return template.to_vec();
     };
-    let Some((managed, _)) = std::str::from_utf8(template)
-        .ok()
-        .and_then(split_project_section)
-    else {
-        return local.as_bytes().to_vec();
+    let Ok(template) = std::str::from_utf8(template) else {
+        return template.to_vec();
     };
+    let managed = split_project_section(template).map_or(template, |(managed, _)| managed);
     format!("{managed}{preserved}").into_bytes()
 }
 

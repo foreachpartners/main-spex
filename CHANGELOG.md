@@ -10,6 +10,7 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 - Added a criterion to the `ddd-conventions` rule to wrap a collection in its own domain type once the domain enforces a rule over the collection as a whole.
 - Added the `spex-judge` skill, which reviews a pull request, rates its risk itself, and approves it when it is low or medium risk with no major findings, or leaves it for a person, commenting its findings and possible improvements.
 - Changed the `spex-create-pr` skill to rate payments and breaking API or contract changes as high risk.
+- Changed `spex update` to keep a `# Project` section in any framework skill file, not only in `SKILL.md`, and added one to the change risk levels and the PR template.
 - Changed the `spex-review-rule` skill to review the code itself and not only its rules, so it also reports bugs and security problems no rule covers, and to list code smells and other optional improvements apart from its findings, with `spex-assembly-line` fixing only the improvements worth it.
 
 ## [0.39.0] - 2026-12-01

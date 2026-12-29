@@ -1,6 +1,7 @@
 use std::fs;
 use std::path::Path;
 
+use include_dir::{Dir, DirEntry};
 use serde_yaml_ng::Value;
 
 use crate::commands::init::scaffold::copy_schemas;
@@ -8,7 +9,7 @@ use crate::error::Result;
 use crate::rule::RULES_DIR;
 use crate::support::bundled_agents::bundled_agents_md;
 use crate::support::bundled_rule::{bundled_rules, write_bundled_rule};
-use crate::support::fs::{create_dir_all, write_embedded_dir, write_file};
+use crate::support::fs::{create_dir_all, write_file};
 use crate::support::managed_section::replace_managed_section;
 use crate::support::yaml_dir::yaml_files;
 use crate::templates::{AGENTS_DIRNAME, AGENTS_FILENAME, BUNDLED_TEMPLATES_DIR, SKILLS_DIRNAME};
@@ -110,16 +111,26 @@ fn sync_skills(agent_root: &Path) -> Result<()> {
             continue;
         }
 
-        let local_skill_md = fs::read_to_string(&skill_md).ok();
-        write_embedded_dir(skill, &agents_dir)?;
+        sync_skill_files(skill, &agents_dir)?;
+    }
 
-        if let Some(local) = local_skill_md
-            && let Some(template) = skill.get_file(skill.path().join(SKILL_FILE))
-        {
-            write_file(
-                &skill_md,
-                replace_managed_section(template.contents(), &local),
-            )?;
+    Ok(())
+}
+
+fn sync_skill_files(dir: &Dir, agents_dir: &Path) -> Result<()> {
+    create_dir_all(&agents_dir.join(dir.path()))?;
+
+    for entry in dir.entries() {
+        match entry {
+            DirEntry::Dir(sub) => sync_skill_files(sub, agents_dir)?,
+            DirEntry::File(file) => {
+                let dest = agents_dir.join(file.path());
+                let contents = match fs::read_to_string(&dest) {
+                    Ok(local) => replace_managed_section(file.contents(), &local),
+                    Err(_) => file.contents().to_vec(),
+                };
+                write_file(&dest, contents)?;
+            }
         }
     }
 

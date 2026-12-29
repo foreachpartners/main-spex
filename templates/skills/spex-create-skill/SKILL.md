@@ -87,7 +87,7 @@ New spex-authored skills live under `templates/skills/<skill-name>/SKILL.md` in 
 
 ## Editing a framework skill
 
-`spex update` rewrites a framework skill (`spex`, `spex-*`) from upstream: its `SKILL.md` above `# Project` and its other bundled files. When editing one in a project, add the change below `# Project` whenever it fits there, since `spex update` keeps that part. When the change has to sit above `# Project` or in another bundled file, first set `metadata.sync-with-upstream: false` in the frontmatter, otherwise the next `spex update` overwrites it:
+`spex update` rewrites a framework skill (`spex`, `spex-*`) from upstream: every bundled file, `SKILL.md` or reference, above its `# Project` section. When editing one in a project, add the change below `# Project` whenever it fits there, since `spex update` keeps that part. A reference without that section can be given one, with a `---` line above the heading as in `SKILL.md`. When the change has to sit above `# Project`, first set `metadata.sync-with-upstream: false` in the frontmatter, otherwise the next `spex update` overwrites it:
 
 ```yaml
 metadata:

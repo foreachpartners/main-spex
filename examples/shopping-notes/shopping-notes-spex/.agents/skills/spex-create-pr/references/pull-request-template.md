@@ -58,3 +58,9 @@ Linked ticket(s) and any secondary changes or tasks bundled into this PR.
 Remove section if nothing visible changes
 
 Before and after screenshots, or a recording for a multi-step flow
+
+---
+
+# Project
+
+Everything above `Project` is overridden on `spex update`, any project specific instructions for the PR description should be added here. Follow them, but never copy this section into a PR

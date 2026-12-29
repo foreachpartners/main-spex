@@ -25,6 +25,15 @@ mod tests {
     }
 
     #[test]
+    fn replace_managed_section_keeps_the_local_section_when_the_template_has_no_marker() {
+        let local = "stale\n\n---\n\n# Project\n\nmine\n";
+
+        let updated = text(replace_managed_section(b"unmarked\n", local));
+
+        assert_eq!(updated, "unmarked\n\n---\n\n# Project\n\nmine\n");
+    }
+
+    #[test]
     fn keep_as_project_section_puts_existing_content_below_the_marker() {
         let kept = text(keep_as_project_section(
             TEMPLATE.as_bytes(),
