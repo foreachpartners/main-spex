@@ -19,9 +19,7 @@ Use the repo's own PR template when it has one, otherwise [`references/pull-requ
 
 ### 3. Label the risk
 
-Rate the change from its diff as Low, Medium or High, using the levels in the Risk section of [`references/pull-request-template.md`](references/pull-request-template.md), whichever template step 2 picked.
-
-A change to an area the package's skill marks as sensitive is at least Medium. When unsure, take the higher level.
+Rate the change as Low, Medium or High with the [change risk assessment](../spex/references/change-risk-assessment.md), whichever template step 2 picked.
 
 ### 4. Fill the template
 

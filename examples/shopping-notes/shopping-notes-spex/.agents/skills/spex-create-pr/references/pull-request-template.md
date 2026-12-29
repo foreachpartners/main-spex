@@ -45,9 +45,7 @@ sequenceDiagram
 
 Level and one line naming what in the change drives it, like **Medium** — changes pagination of the orders list, covered by tests.
 
-- Low: docs, copy, tests, internal-only code, additive changes behind a flag. Can merge once checks are green.
-- Medium: ordinary product changes. Standard review.
-- High: security, auth, data migrations or deletion, CI or deploy config, changes that are hard to roll back. Careful review.
+Rate it with the [change risk assessment](../../spex/references/change-risk-assessment.md).
 
 ## Additional
 

@@ -142,7 +142,9 @@ Like with everything else, we have a skill for this, run `/spex-implement api-he
 
 While our change is small and we can manually review it, in case of bigger changes we would want agent to review implementation, let's try it out, run `/spex-review api-healthcheck api package implementation`.
 
-Review skill will spawn two subagents in parallel where first will review if implementation follows rules, second will review if implementation follows spec. Review skill itself delegates to `spex-review-rule` and `spex-review-spec` skills for each subagent. It's like a constructor where you can combine pieces to achieve desired process, we will see it later using `spex-assembly-line` skill.
+Review skill will spawn two subagents in parallel where first will review if the code is correct, secure and follows rules, second will review if implementation follows spec. Review skill itself delegates to `spex-review-rule` and `spex-review-spec` skills for each subagent. It's like a constructor where you can combine pieces to achieve desired process, we will see it later using `spex-assembly-line` skill.
+
+Once a pull request is open, `/spex-judge <number>` runs the same reviews on it without asking you anything, so it can also run unattended: it approves one of low or medium risk with no major findings, leaves the rest for a person, and comments its findings and possible improvements either way.
 
 #### Test
 

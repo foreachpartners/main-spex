@@ -1,9 +1,9 @@
 ---
 name: spex-review-rule
-description: Review the changes since a starting point (commit, branch, tag, or PR) against governing cross-cutting rules and coding standards. Use when the user wants to check a diff, branch, or PR against the package's rules, or asks to "review rules since X".
+description: Review the code changed since a starting point (commit, branch, tag, or PR) — is it correct, secure, and in line with the governing cross-cutting rules and coding standards? Use when the user wants to review the code of a diff, branch, or PR, check it against the package's rules, or asks to "review rules since X".
 ---
 
-Rule-axis review of the changes since a starting point against governing cross-cutting conventions and rules.
+Rule-axis review of the code changed since a starting point. The governing rules are the standard the code is held to, not the limit of the review: code that meets every rule can still be wrong or unsafe, and that is a finding too. Whether the code does what its spec asks is the job of `spex-review-spec`.
 
 ## Process
 
@@ -15,10 +15,36 @@ Use the starting point the user gave (a commit, branch, tag, or PR), otherwise `
 
 Use the packages the user provided, otherwise the packages affected by the changes. Run `spex rules --package <package-a> <package-b> --fields id path title description acceptance_criteria examples --output <tmp-path>` for them, then read `<tmp-path>` for the governing rules.
 
-On top of whatever the package documents, the review always carries the **smell baseline** below — a fixed set of Fowler code smells that applies even when a package documents nothing. Two rules bind it:
+### 3. Run automated checks
 
-- **The package overrides.** A documented package standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation — and, like any standard here, skip anything tooling already enforces.
+Run `spex check --package <package-a> <package-b>` for the same packages. Every reported violation is a hard finding — the check already proved it, not a judgement call.
+
+### 4. Review
+
+Read the changes as a code reviewer, with the rules in mind. Report under `## Findings` — per file/hunk where relevant:
+
+- **Bug** — code that gives a wrong result, crashes, or loses data: name the input or state that triggers it and what goes wrong.
+- **Security problem** — a hole the changes open: name who can exploit it and how.
+- **Rule violation** — every `spex check` violation from step 3, cited as reported, and every place the diff violates a documented rule, citing the rule (file + the rule).
+
+A bug or security problem needs no rule or acceptance criterion behind it, only a concrete trigger. Without one, it is not a finding.
+
+Skip anything tooling enforces beyond what `spex check` already reported.
+
+### 5. Suggest improvements, if any
+
+Most changes need none: no improvements is a normal, good result, so never look for something just to fill the section. Suggest one only when you can name what it concretely gains here, not in theory, and you would ask for it in a review yourself. When in doubt, leave it out. Without any, omit the `## Improvements` section.
+
+What can qualify, in the same changes, for code with no finding against it:
+
+- **Simplicity** — a simpler way to get the same behavior.
+- **Clarity** — code whose logic and impact a reader cannot fully understand from its immediate context.
+- **Reuse** — code that repeats what the codebase or a dependency already does.
+- **Performance** — avoidable work that matters at realistic sizes, such as a query in a loop.
+- **Robustness** — a likely failure handled poorly, such as an error message that hides the cause.
+- **Smell** — a match in the **smell baseline** below, a fixed set of Fowler code smells.
+
+Every improvement is a judgement call, never a violation, and doesn't count as a finding. A documented rule always wins: never suggest what a rule forbids, and suppress a smell a rule endorses. For each, give the file and line, name the smell if it is one ("possible Feature Envy"), and say what to change and what it gains.
 
 Each smell reads _what it is_ -> _how to fix_; match it against the diff:
 
@@ -35,23 +61,7 @@ Each smell reads _what it is_ -> _how to fix_; match it against the diff:
 - **Middle Man** — a class or function that mostly just delegates onward. -> cut it, call the real target direct.
 - **Refused Bequest** — a subclass or implementer that ignores or overrides most of what it inherits. -> drop the inheritance, use composition.
 
-### 3. Run automated checks
-
-Run `spex check --package <package-a> <package-b>` for the same packages. Every reported violation is a hard finding — the check already proved it, not a judgement call.
-
-### 4. Review
-
-The primary objective of a review is to enforce coding rules and ensure simplicity. Code should be self-contained and locally clear, allowing anyone to fully understand the logic and impact of functions and methods strictly within their immediate context.
-
-Against the changes since the starting point, report — per file/hunk where relevant:
-
-- Every `spex check` violation from step 3: cite it as reported.
-- Every place the diff violates a documented rule: cite the rule (file + the rule).
-- Any baseline smell you spot: name it and quote the hunk.
-
-Distinguish hard violations from judgement calls — `spex check` violations and documented-standard breaches are hard, but baseline smells are always judgement calls, and a documented package standard overrides the baseline. Skip anything tooling enforces beyond what `spex check` already reported.
-
-End with a one-line summary: total findings, and the worst issue (if any).
+End with a one-line summary: total findings, the worst issue (if any), and total improvements (if any).
 
 ---
 
