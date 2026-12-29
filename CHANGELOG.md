@@ -2,7 +2,7 @@
 
 Public-facing and major changes to spex, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match `Cargo.toml` (`cli_version` in `spex.yaml`). `spex update` prints the entries newer than the version it's updating from.
 
-## [0.40.0] - Unreleased
+## [0.40.0] - 2026-12-29
 
 - Added an optional `data` field to acceptance criteria for details of the criterion, for example structured data with deep nesting.
 - Changed the commit message format rule to reference a single acceptance criterion as `<Spec ID>#<AC ID>`, keeping the bare spec ID for a commit that covers several criteria of one spec.
