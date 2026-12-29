@@ -4,6 +4,22 @@ Steps required to move a project from one spex CLI version to a newer one, one s
 
 `spex update --migration-guide <from_version>` prints the sections after a version, newest first, and the `spex-update` skill reads them all and applies them from the oldest version to the newest before it runs `spex update`: a step must not rely on files `spex update` writes. Keep every version heading as `## MAJOR.MINOR.PATCH`.
 
+## 0.40.0
+
+A package skill now also lets `references/review.md` hold what a review missed and a person caught, which the new `spex-retro` skill writes there. `spex update` never overwrites a package skill, so change it by hand. In `<agent-root>/.agents/skills`, for every package skill `<package-name>/SKILL.md` with a `# Review` section:
+
+- Replace the line that starts with "Add to it only when a review hit something" with:
+
+  ```markdown
+  Add to it only what the next review would hit again, and only when it cost real time to resolve, made you ask the user, or was missed by a review and caught by a person. For example:
+  ```
+
+- Add this as the last item of the list below that line, unless it is already there:
+
+  ```markdown
+  - a problem specific to this package that a person had to point out, when no spec, rule or check can hold it
+  ```
+
 ## 0.38.0
 
 Spec annotations are now written `spec:<kind>` instead of `@spec <kind>`, and spec-related commits are tagged `spec:ref <ids>` instead of `@spec <ids>`, since code hosts turned `@spec` into a mention of a real user. `spex check` and `spex coverage` no longer read the old form, so every old annotation shows up as a coverage gap until it is rewritten. In every package and in `<spex-dir>`:

@@ -146,6 +146,8 @@ Review skill will spawn two subagents in parallel where first will review if the
 
 Once a pull request is open, `/spex-judge <number>` runs the same reviews on it without asking you anything, so it can also run unattended: it approves one of low or medium risk with no major findings, leaves the rest for a person, and comments its findings and possible improvements either way.
 
+Every few weeks, run `/spex-retro`. It reads the last merged pull requests, finds what people had to point out that the reviews missed or got wrong, and proposes checks, rules, specs and review notes so the next review catches it. It changes nothing until you pick which proposals to apply.
+
 #### Test
 
 Now it's time to add tests for our implementation, run `/spex-test api-healthcheck`. We run tests last to ensure AI is focused on implementation review and not distracted by test code, which is often larger than the implementation itself. As you may know, saving context is important because the larger the context, the more often AI hallucinates and produces worse results — at the time of writing, keeping context under ~200_000 tokens is recommended.

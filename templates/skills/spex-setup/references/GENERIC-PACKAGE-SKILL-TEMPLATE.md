@@ -58,11 +58,12 @@ After all changes run `npm format`, `npm lint` and `npm test`.
 
 Before reviewing changes in this package, read `references/review.md`: it holds what earlier reviews of this package kept running into.
 
-Add to it only when a review hit something that cost real time to resolve or made you ask the user, and the next review would hit it again. For example:
+Add to it only what the next review would hit again, and only when it cost real time to resolve, made you ask the user, or was missed by a review and caught by a person. For example:
 
 - a pattern that looks like a violation but is intended, with the reason
 - a check or command that doesn't work as documented, with the workaround
 - a decision the user already made that a reviewer would otherwise ask about again
+- a problem specific to this package that a person had to point out, when no spec, rule or check can hold it
 
 Most reviews add nothing. Never add: a finding about the change under review; anything a spec, contract, rule or the code already states. Edit existing lines in place instead of appending, drop one that no longer holds, and when unsure leave it out and mention it in the report.
 

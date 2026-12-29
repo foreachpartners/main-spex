@@ -9,6 +9,9 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 - Changed the `spex-assembly-line` skill's report to describe only the outcome of the run — whether the job is done, any out-of-scope changes, and a one-line summary of fixes — instead of each pass's and agent's findings.
 - Added a criterion to the `ddd-conventions` rule to wrap a collection in its own domain type once the domain enforces a rule over the collection as a whole.
 - Added the `spex-judge` skill, which reviews a pull request, rates its risk itself, and approves it when it is low or medium risk with no major findings, or leaves it for a person, commenting its findings and possible improvements.
+- Added the `spex-retro` skill, which looks back over the last merged pull requests and turns what people had to point out into checks, rules, specs and review notes, so the next reviews catch it.
+- Changed the `spex-review-rule` and `spex-review-spec` skills to always read the package skill and its review notes.
+- Changed package skills to let `references/review.md` also hold what a review missed and a person caught (see the migration guide).
 - Changed the `spex-create-pr` skill to rate payments and breaking API or contract changes as high risk.
 - Changed `spex update` to keep a `# Project` section in any framework skill file, not only in `SKILL.md`, and added one to the change risk levels and the PR template.
 - Changed the `spex-review-rule` skill to review the code itself and not only its rules, so it also reports bugs and security problems no rule covers, and to list code smells and other optional improvements apart from its findings, with `spex-assembly-line` fixing only the improvements worth it.

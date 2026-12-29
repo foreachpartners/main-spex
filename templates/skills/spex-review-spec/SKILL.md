@@ -19,6 +19,8 @@ Run `spex specs --id <spec-id-a> <spec-id-b>` for the resolved spec(s). Read the
 
 Search the packages listed in the spec's `packages` for code annotated `spec:impl <spec-id>`. Review it as it stands on the current branch.
 
+Read each of these packages' skill, `<agent-root>/.agents/skills/<package-name>/SKILL.md`, and its `references/review.md`, when they exist: what earlier reviews of the package got wrong or missed.
+
 ### 4. Check against the contract
 
 Skip when the spec has no contract. Otherwise find the contract annotated `spec:contract <spec-id>` in the contracts of the spec's `packages`. Check only what is implemented.

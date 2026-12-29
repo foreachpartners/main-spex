@@ -15,6 +15,8 @@ Use the starting point the user gave (a commit, branch, tag, or PR), otherwise `
 
 Use the packages the user provided, otherwise the packages affected by the changes. Run `spex rules --package <package-a> <package-b> --fields id path title description acceptance_criteria examples --output <tmp-path>` for them, then read `<tmp-path>` for the governing rules.
 
+Then read each package's skill, `<agent-root>/.agents/skills/<package-name>/SKILL.md`, and its `references/review.md`, when they exist: what earlier reviews of the package got wrong or missed.
+
 ### 3. Run automated checks
 
 Run `spex check --package <package-a> <package-b>` for the same packages. Every reported violation is a hard finding — the check already proved it, not a judgement call.
