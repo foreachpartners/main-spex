@@ -2,7 +2,7 @@
 
 Public-facing and major changes to spex, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match `Cargo.toml` (`cli_version` in `spex.yaml`). `spex update` prints the entries newer than the version it's updating from.
 
-## [0.41.0] - Unreleased
+## [0.41.0] - 2026-12-30
 
 - Added a gitignored `scratch/` folder in the spex directory for temporary files you want to open but not commit.
 - Added a non-failing warning to `spex coverage` for a fully covered spec whose criteria or status are not marked done yet.
