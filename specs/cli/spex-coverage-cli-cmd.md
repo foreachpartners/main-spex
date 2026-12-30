@@ -42,6 +42,12 @@ Reports specs coverage for a project: how well the specs are covered by `spec:` 
 - MUST NOT show pending work in "Gaps"; it is shown under `in-progress` in the status report.
 - MUST NOT list a spec with no gap in "Gaps" at all.
 
+### Warnings
+
+- MUST list under `Warnings (<count>)`, after "Gaps", every spec covered but not marked done, as defined in [coverage-states-spec.md](../spec/coverage-states-spec.md), marked `!` with its id and what is still open: the criteria with `is_done: false` and the `status` when it is not `active`, e.g. `covered but not marked done: is_done: false (ac-one, ac-two), status: in-progress`.
+- MUST omit the section when there is nothing to warn about.
+- MUST NOT change the exit code because of a warning.
+
 ### Flags
 
 - MUST limit the report to the specs whose `packages` include a package named in `--package <name>...`, matched by either full `package_name` or `package_short_name`; it defaults to all specs.

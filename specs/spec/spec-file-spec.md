@@ -20,7 +20,7 @@ A spec, defined in [glossary.md](../../docs/glossary.md), lives at `specs/<spec-
 - MUST disable contract coverage under `contract: none`.
 - MUST default `is_done` to `true` when absent; `false` flags a criterion as not actually done yet.
 - MUST have `spex check` read `is_done`, not annotations, to decide whether a spec's status can be `active`.
-- MUST have `spex coverage` read `is_done` only as a marker that a criterion with no impl annotation yet is pending rather than a gap; see [coverage-states-spec.md](coverage-states-spec.md).
+- MUST have `spex coverage` read `is_done` only as a marker that a criterion with no impl annotation yet is pending rather than a gap, and to warn when a fully covered spec is not marked done; see [coverage-states-spec.md](coverage-states-spec.md).
 - MUST default `status` to `planned`.
 - MUST require, for `status: active`, every acceptance criterion's `is_done` to be `true` or absent; `active` means fully implemented.
 - MUST list in `blocked_by` only genuine, unsatisfied blockers: specs that must be in place before this spec can be implemented.

@@ -5,6 +5,7 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 ## [0.41.0] - Unreleased
 
 - Added a gitignored `scratch/` folder in the spex directory for temporary files you want to open but not commit.
+- Added a non-failing warning to `spex coverage` for a fully covered spec whose criteria or status are not marked done yet.
 - Changed the `spex-assembly-line` skill to run faster on large projects by doing each check only in the step that needs it:
   - `spex-implement` and `spex-fix` run only the tests related to their edits, leaving the whole test suite to `spex-test`.
   - `spex-implement` and `spex-test` update existing tests the change made outdated.

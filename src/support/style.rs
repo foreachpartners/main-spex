@@ -8,6 +8,7 @@ mod style_test;
 
 pub const DIM: Style = Style::new().dimmed();
 pub const RED: Style = Style::new().red();
+pub const YELLOW: Style = Style::new().yellow();
 
 pub fn terminal_width() -> usize {
     terminal_size::terminal_size().map_or(100, |(terminal_size::Width(width), _)| width as usize)

@@ -57,6 +57,13 @@ impl<'a> CoverageReport<'a> {
             .collect()
     }
 
+    pub fn covered_but_not_marked_done(&self) -> Vec<&SpecCoverage<'a>> {
+        self.specs
+            .iter()
+            .filter(|coverage| coverage.is_covered_but_not_marked_done())
+            .collect()
+    }
+
     pub fn gapped_by_package(&self) -> Vec<(&str, Vec<&SpecCoverage<'a>>)> {
         let gapped = self.gapped();
         let packages: BTreeSet<&str> = gapped

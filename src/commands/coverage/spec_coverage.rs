@@ -1,6 +1,6 @@
 use strum::IntoEnumIterator;
 
-use crate::spec::{AcId, AcceptanceCriterion, ContractLevel, CoverageLayer, Spec};
+use crate::spec::{AcId, AcceptanceCriterion, ContractLevel, CoverageLayer, Spec, Status};
 
 use super::annotation_index::AnnotationIndex;
 
@@ -134,6 +134,20 @@ impl<'a> SpecCoverage<'a> {
         } else {
             SpecHealth::Complete
         }
+    }
+
+    pub fn is_covered_but_not_marked_done(&self) -> bool {
+        self.is_tracked()
+            && self.health() == SpecHealth::Complete
+            && !self.criteria.iter().any(CriterionCoverage::is_unstarted)
+            && (self.spec.status != Status::Active || !self.not_done_criteria().is_empty())
+    }
+
+    pub fn not_done_criteria(&self) -> Vec<&CriterionCoverage> {
+        self.criteria
+            .iter()
+            .filter(|criterion| !criterion.is_done)
+            .collect()
     }
 
     pub fn gapped_criteria(&self) -> Vec<&CriterionCoverage> {

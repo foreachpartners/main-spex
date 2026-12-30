@@ -236,6 +236,13 @@ fn coverage_fails_an_in_progress_not_done_criterion_once_its_impl_lacks_a_test()
         "// spec:test ci-check#rejects-empty-cart\nfn reject_empty_cart_test() {}\n",
     );
     let tested = run_spex(&project, &["coverage"], "");
+    assert!(
+        report_text(&tested.stdout).contains(
+            "!  ci-check  covered but not marked done: is_done: false (rejects-empty-cart), status:"
+        ),
+        "{}",
+        report_text(&tested.stdout),
+    );
     assert_eq!(
         tested.status.code(),
         Some(0),

@@ -396,4 +396,55 @@ mod tests {
         assert!(!coverage.criteria[0].is_missing(CoverageLayer::Impl));
         assert!(coverage.criteria[0].is_missing(CoverageLayer::Test));
     }
+
+    #[test]
+    fn covered_spec_is_not_marked_done_while_a_criterion_or_the_status_is_open() {
+        for (status, criterion, expected) in [
+            (Status::InProgress, not_done("ac-a"), true),
+            (Status::InProgress, testing::criterion("ac-a"), true),
+            (Status::Active, not_done("ac-a"), true),
+            (Status::Active, testing::criterion("ac-a"), false),
+            (Status::Planned, not_done("ac-a"), false),
+        ] {
+            let spec = Spec {
+                status,
+                acceptance_criteria: vec![criterion],
+                ..spec(&[])
+            };
+            assert_eq!(
+                coverage(&spec, FULL_COVERAGE_OF_AC_A).is_covered_but_not_marked_done(),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn spec_with_a_gap_or_pending_work_is_not_covered_but_not_marked_done() {
+        let spec = Spec {
+            status: Status::InProgress,
+            acceptance_criteria: vec![not_done("ac-a"), not_done("ac-b")],
+            ..spec(&[])
+        };
+        let pending = coverage(&spec, FULL_COVERAGE_OF_AC_A);
+        assert!(pending.has_pending());
+        assert!(!pending.is_covered_but_not_marked_done());
+
+        let gapped = format!("{FULL_COVERAGE_OF_AC_A}// spec:impl a#ac-b\n");
+        assert!(!coverage(&spec, &gapped).is_covered_but_not_marked_done());
+    }
+
+    #[test]
+    fn criterion_with_every_layer_waived_and_no_impl_does_not_count_as_finished() {
+        let spec = Spec {
+            status: Status::InProgress,
+            contract: ContractLevel::None,
+            acceptance_criteria: vec![not_done("ac-a")],
+            coverage_ignore: vec![
+                testing::coverage_ignore(CoverageLayer::Impl, None),
+                testing::coverage_ignore(CoverageLayer::Test, None),
+            ],
+            ..spec(&[])
+        };
+        assert!(!coverage(&spec, "").is_covered_but_not_marked_done());
+    }
 }

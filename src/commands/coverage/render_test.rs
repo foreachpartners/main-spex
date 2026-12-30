@@ -335,4 +335,27 @@ mod tests {
 
         assert!(text.contains("Gaps (0)\n  no active or in-progress specs\n"));
     }
+
+    #[test]
+    fn render_warns_about_a_covered_spec_not_marked_done() {
+        let mut spec = spec("api-thing", Status::InProgress);
+        spec.contract = ContractLevel::None;
+        spec.acceptance_criteria = vec![AcceptanceCriterion {
+            is_done: false,
+            ..testing::criterion("ac-a")
+        }];
+        let specs = [spec];
+        let index =
+            AnnotationIndex::scan("// spec:impl api-thing#ac-a\n// spec:test api-thing#ac-a\n");
+        let report = CoverageReport::new(&specs, &index);
+        let text = anstream::adapter::strip_str(&render(&report, 100, false)).to_string();
+
+        assert!(
+            text.contains(
+                "Gaps (0)\n  none\n\nWarnings (1)\n    !  api-thing  covered but not marked done: is_done: false (ac-a), status: in-progress\n\nplanned (0)"
+            ),
+            "got:\n{text}"
+        );
+        assert_eq!(report.exit_code(), std::process::ExitCode::SUCCESS);
+    }
 }

@@ -5,7 +5,7 @@ use strum::IntoEnumIterator;
 
 use crate::spec::{CoverageLayer, Spec, Status};
 use crate::support::fs::file_url;
-use crate::support::style::{DIM, RED, hyperlink, version_line, visible_width};
+use crate::support::style::{DIM, RED, YELLOW, hyperlink, version_line, visible_width};
 use crate::support::text::wrap_text;
 
 use super::report::CoverageReport;
@@ -27,6 +27,7 @@ pub fn render(report: &CoverageReport, width: usize, verbose: bool) -> String {
     writer.blank();
     writer.specs_section(report);
     writer.gaps_section(report);
+    writer.warnings_section(report);
     writer.line(summary_line(report));
     writer.text
 }
@@ -35,7 +36,11 @@ fn id_width(report: &CoverageReport) -> usize {
     report
         .specs
         .iter()
-        .filter(|coverage| coverage.spec.status == Status::InProgress || coverage.has_gap())
+        .filter(|coverage| {
+            coverage.spec.status == Status::InProgress
+                || coverage.has_gap()
+                || coverage.is_covered_but_not_marked_done()
+        })
         .map(|coverage| coverage.spec.id.as_str().len())
         .max()
         .unwrap_or(0)
@@ -120,6 +125,24 @@ fn layer_entry(criteria: &[&CriterionCoverage], layer: CoverageLayer) -> Option<
         .map(|criterion| criterion.id.as_str())
         .collect();
     (!ids.is_empty()).then(|| format!("{}({})", layer.label(), ids.join(", ")))
+}
+
+fn not_marked_done_summary(coverage: &SpecCoverage) -> String {
+    let mut parts = Vec::new();
+
+    let ids: Vec<&str> = coverage
+        .not_done_criteria()
+        .iter()
+        .map(|criterion| criterion.id.as_str())
+        .collect();
+    if !ids.is_empty() {
+        parts.push(format!("is_done: false ({})", ids.join(", ")));
+    }
+    if coverage.spec.status != Status::Active {
+        parts.push(format!("status: {}", coverage.spec.status.label()));
+    }
+
+    parts.join(", ")
 }
 
 fn missing_label(criterion: &CriterionCoverage) -> String {
@@ -221,11 +244,41 @@ impl ReportWriter {
         self.end_section();
     }
 
-    fn progress_lead(&self, coverage: &SpecCoverage) -> String {
-        let padding = " ".repeat(
+    fn warnings_section(&mut self, report: &CoverageReport) {
+        let warned = report.covered_but_not_marked_done();
+        if warned.is_empty() {
+            return;
+        }
+
+        self.line(format!("Warnings ({})", warned.len()).bold());
+        for coverage in warned {
+            let lead = format!(
+                "    {}  {}{}  ",
+                "!".style(YELLOW),
+                spec_link(coverage.spec),
+                self.id_padding(coverage),
+            );
+            self.wrapped_after(
+                &lead,
+                &format!(
+                    "covered but not marked done: {}",
+                    not_marked_done_summary(coverage)
+                ),
+                YELLOW,
+            );
+        }
+        self.end_section();
+    }
+
+    fn id_padding(&self, coverage: &SpecCoverage) -> String {
+        " ".repeat(
             self.id_width
                 .saturating_sub(coverage.spec.id.as_str().len()),
-        );
+        )
+    }
+
+    fn progress_lead(&self, coverage: &SpecCoverage) -> String {
+        let padding = self.id_padding(coverage);
         format!(
             "    {}  {}{padding}  {}  ",
             health_marker(coverage),
