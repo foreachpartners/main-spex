@@ -7,7 +7,7 @@ description: Add or update tests for an already-implemented change. Use after sp
 
 **You MUST follow each process step without skipping.**
 
-This skill only writes tests and finalizes spec completion — it never edits plan files, a spec's acceptance criteria, or non-test code; implementation is `spex-implement`'s job.
+This skill only writes tests — it never edits plan files, specs, or non-test code beyond a small fix a failing test proves necessary; implementation is `spex-implement`'s job.
 
 ## Step 1 — Gather context
 
@@ -32,8 +32,9 @@ Read all specs from step 1 and the governing rules from `<tmp-path>`. Inspect th
 ## Step 2 — Add tests
 
 1. For each governing spec, run `spex coverage` and add tests for every acceptance criterion that has an `impl` annotation but is missing its `test` annotation.
-2. Add any other tests the implementation needs based on package testing patterns.
-3. Annotate new tests with their spec ID and the specific acceptance criterion they prove, `spec:test <spec-id>#<ac-id>`, where the governing rules require test-layer traceability. Place each annotation on the smallest unit that proves the criterion — the specific test case (`it`/`test` block), not the file or the suite's top-level `describe`. Keep the total number of annotations minimal.
+2. For every acceptance criterion whose text or implementation the change touched, read its existing tests and update those that no longer prove it. `spex coverage` cannot show these: an outdated test is still annotated.
+3. Add any other tests the implementation needs based on package testing patterns.
+4. Annotate new tests with their spec ID and the specific acceptance criterion they prove, `spec:test <spec-id>#<ac-id>`, where the governing rules require test-layer traceability. Place each annotation on the smallest unit that proves the criterion — the specific test case (`it`/`test` block), not the file or the suite's top-level `describe`. Keep the total number of annotations minimal.
 
 Split into tasks only when work spans independent packages or clearly separable files; most requests are a single task. Within a unit, run every task in parallel, one AI agent per task.
 
@@ -41,19 +42,9 @@ If a task fails or an agent cannot complete it, stop, report what failed, and as
 
 It's important to implement tests against specification, if you see that test fails to meet spec acceptance criteria - fix the implementation if change is small or report to user if problem is bigger, don't try to fit a test to implementation. Testing is layer that ensures spec acceptance criteria are strictly followed.
 
-## Step 3 — Finalize the specs
+## Step 3 — Verify
 
-For every governing spec, run `spex coverage` and open `<spex-dir>/specs/<spec-id>.yaml`:
-
-- For each acceptance criterion `spex coverage` now shows fully impl+test traced, clear its `is_done: false` (remove the line — absent counts as done).
-- Once every criterion in the spec is done (`is_done` `true` or absent), set `status: active`.
-- For each spec you set to `active`, search `<spex-dir>/specs/` for other specs listing its id in `blocked_by`, and remove that entry, dropping the `blocked_by` key when it becomes empty. A satisfied blocker must not stay listed.
-
-Touch only `is_done` lines and `status` in the governing specs, and only the `blocked_by` entry in the dependent specs — leave the rest of each spec, including acceptance criteria text and ids, untouched.
-
-## Step 4 — Verify
-
-Run formatters, linters, and the test suite to confirm the new tests pass and nothing else broke.
+Run formatters, linters, and the whole test suite. For each failing test, compare it with the spec: update the test when the spec now requires different behavior, otherwise the implementation is wrong, so fix it when the fix is small or report it. Rerun until everything passes or only reported failures remain.
 
 Prove the new tests respect the governing rules:
 
@@ -61,18 +52,18 @@ Prove the new tests respect the governing rules:
 spex check --package <package-a> <package-b>
 ```
 
-## Step 5 — Report
+## Step 4 — Report
 
 Summarize the run:
 
 - Which units of work completed.
-- Which specs and acceptance criteria you added coverage for.
+- Which specs and acceptance criteria you added or updated tests for, and any implementation you fixed.
 - The format, lints, tests, and `spex check` run outcome.
-- Which specs you set to `active`, which dependent specs had a `blocked_by` entry removed, and which acceptance criteria still show `is_done: false` because `spex coverage` doesn't yet show them traced.
+- Which acceptance criteria of the governing specs `spex coverage` showed without an `impl` annotation, so they got no test.
 
 ## Next
 
-Once the user has committed the change, offer to open a pull request with `spex-create-pr`.
+Offer to finish the change against the "Definition of done" in `AGENTS.md`: complete the specs and delete the finished plan. Once the user has committed the change, offer to open a pull request with `spex-create-pr`.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 name: spex-assembly-line
-description: Implement a plan or ad-hoc request, loop review and fix until clean or a 3-pass cap, then add tests. Use when the user wants a change or implement something while automatically reviewed, fixed in loop until it passes, and tested.
+description: Implement a plan or ad-hoc request, loop review and fix until clean or a 3-pass cap, add tests, then check coverage and complete the specs. Use when the user wants a change or implement something while automatically reviewed, fixed in loop until it passes, and tested.
 ---
 
-- **Orchestrator** — you, running this skill. Drives the loops below and never implements, reviews, or edits code itself.
+- **Orchestrator** — you, running this skill. Drives the loops below and never implements, reviews, or edits code itself; it only checks coverage and completes the specs and the plan.
 - **Implement agent** — a subagent that runs `spex-implement` to produce the change.
 - **Rule review agent** — a subagent that reviews the change's code via `spex-review-rule`.
 - **Spec review agent** — a subagent that reviews the change via `spex-review-spec`.
@@ -43,15 +43,29 @@ For pass 1 through 3:
 
 Spawn one **Test agent** with the plan or request the user gave you, instructing it to run the `spex-test` skill's process to completion against the reviewed change. Wait for it to finish before moving on.
 
-Testing runs last, against the change after the review/fix loop settles, so tests target the final shape of the code rather than a version a Fix agent then rewrites.
+Tests are written after the review/fix loop settles, so tests target the final shape of the code rather than a version a Fix agent then rewrites.
 
 If the Test agent reports a failure it couldn't resolve, stop here and go to Report with it called out.
+
+### 4. Finalize
+
+Do this step yourself, without an agent:
+
+1. **Check coverage** — run `spex coverage`. Do not rerun tests, formatters or linters: the Test agent already ran them on the final code.
+2. If it shows a gap in an acceptance criterion the change touches, spawn one agent with the output verbatim — a **Test agent** for a missing test, otherwise a **Fix agent** — wait for it to finish, and run `spex coverage` again. Do this at most twice. If a gap remains, go to Report with it called out and leave the specs and the plan untouched.
+3. **Complete the specs** — for each spec the change implements, in `<spex-dir>/specs/<spec-id>.yaml`:
+   - Remove `is_done: false` from every acceptance criterion `spex coverage` shows fully traced.
+   - Once no criterion has `is_done: false`, set `status: active`, and remove the spec's id from the `blocked_by` of other specs, dropping the key when it becomes empty.
+
+   Touch nothing else in the specs, then run `spex check` to validate the edits.
+4. **Delete the plan** — when there is one and every step and task in it is `completed`: the specs, code, tests and git already record what shipped. Otherwise leave it in place so work can resume. Don't ask the user to confirm.
 
 ## Report
 
 Report the outcome, not the steps:
 
-- Whether the job is done, or what remains open: residual findings, a stop by a Fix agent, or an unresolved Test failure.
+- Whether the job is done, or what remains open: residual findings, a stop by a Fix agent, an unresolved Test or Finalize failure, or acceptance criteria not implemented yet.
+- Which specs are now `active`, and whether a plan was left in place.
 - Anything changed outside the requested scope.
 - Improvements left unfixed that are worth the user's decision.
 

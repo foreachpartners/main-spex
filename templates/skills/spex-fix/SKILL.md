@@ -29,7 +29,7 @@ Apply the proper fix, matching the surrounding code and changing only what the c
 
 ### 5. Verify
 
-Reproduce the problem again — it must be gone. Run formatters, linters, the existing tests and `spex check --package <package>`; run `spex coverage` when annotations changed. Fix any failure you caused.
+Reproduce the problem again — it must be gone. Run formatters, linters, only the existing tests related to the fix (those covering the changed code), not the whole test suite, and `spex check --package <package>`. Fix any failure you caused.
 
 ## When to stop
 
@@ -44,7 +44,7 @@ Minor problems, and major ones a small change can fix, wait for the report.
 
 - The problem, whether it was real (with evidence), and its root cause.
 - What changed, and how it removes the cause.
-- The outcome of the reproduction, formatters, linters, tests, `spex check` and `spex coverage`.
+- The outcome of the reproduction, formatters, linters, related tests and `spex check`.
 - Minor problems, and major ones a small change can fix, noticed along the way, left unfixed.
 
 Offer to add regression coverage with `spex-test`.

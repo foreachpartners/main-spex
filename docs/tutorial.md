@@ -152,6 +152,8 @@ Every few weeks, run `/spex-retro`. It reads the last merged pull requests, find
 
 Now it's time to add tests for our implementation, run `/spex-test api-healthcheck`. We run tests last to ensure AI is focused on implementation review and not distracted by test code, which is often larger than the implementation itself. As you may know, saving context is important because the larger the context, the more often AI hallucinates and produces worse results — at the time of writing, keeping context under ~200_000 tokens is recommended.
 
+The agent then offers to finish the change against the "Definition of done" in `AGENTS.md`, accept it: it checks `spex coverage` and marks the spec as done.
+
 Now our first spec is completed, running `spex check` should pass and `spex coverage` should show our spec active with no gaps.
 
 Commit changes in api and spex.
@@ -168,7 +170,7 @@ Let's write it down `/spex-contract fe-not-found-page, change status to in-progr
 
 In the finished example project, the frontend's e2e tests hold each page to its mockup, so the look can't drift from the approved design.
 
-If you remember next we would need to do implementation, review and testing. There is a orchestrator skill that will do all of this for you `/spex-assembly-line fe-not-found-page` by spawning agent for each stage and running loop review and fix until clean or a 3-pass cap. The only thing that will be left for us is to review and commit changes.
+If you remember next we would need to do implementation, review and testing. There is a orchestrator skill that will do all of this for you `/spex-assembly-line fe-not-found-page` by spawning agent for each stage and running loop review and fix until clean or a 3-pass cap, then testing it, checking coverage and marking the spec as done. The only thing that will be left for us is to review and commit changes.
 
 ## Shopping notes application
 

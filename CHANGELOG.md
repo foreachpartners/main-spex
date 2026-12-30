@@ -5,6 +5,10 @@ Public-facing and major changes to spex, following [Keep a Changelog](https://ke
 ## [0.41.0] - Unreleased
 
 - Added a gitignored `scratch/` folder in the spex directory for temporary files you want to open but not commit.
+- Changed the `spex-assembly-line` skill to run faster on large projects by doing each check only in the step that needs it:
+  - `spex-implement` and `spex-fix` run only the tests related to their edits, leaving the whole test suite to `spex-test`.
+  - `spex-implement` and `spex-test` update existing tests the change made outdated.
+  - A new finalize step checks `spex coverage`, completes the specs and deletes the finished plan, instead of `spex-implement` and `spex-test`. When you run skills one by one, the definition of done in `AGENTS.md` covers it.
 
 ## [0.40.0] - 2026-12-29
 

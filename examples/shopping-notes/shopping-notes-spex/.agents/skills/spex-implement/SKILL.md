@@ -45,23 +45,23 @@ Within a unit, run every task in parallel, one AI agent per task.
 
 If a task fails or an agent cannot complete it, stop, report what failed, and ask the user how to proceed rather than pressing on with dependent work.
 
-This step implements the change only — it does not write tests. Use `spex-test` for that once implementation is done.
+This step implements the change and updates the existing tests it makes outdated — it does not add new tests. Use `spex-test` for that once implementation is done.
 
 As you implement each acceptance criterion, annotate its boundary with `spec:impl <spec-id>#<ac-id>` (or, for a contract, an OpenAPI `x-*` vendor extension whose value is `spec:contract <spec-id>` — anchored per criterion as `spec:contract <spec-id>#<ac-id>` when the spec's `contract` is `for-each-ac`), tagging the specific criterion id it satisfies. `spex coverage` traces active and in-progress specs per criterion from these annotations, so a criterion implemented without one still shows as a gap. A criterion flagged `is_done: false` stays pending until its impl annotation exists; once it does, `spex coverage` reports its missing test (and contract, where required) as a gap too.
 
 Place each annotation on the smallest unit that actually satisfies the criterion — a specific field, function, or handler — not on the file, the enclosing type, or a whole module. Widen the placement only when the criterion's scope genuinely spans that boundary (e.g. an endpoint, contract). Keep the total number of annotations minimal.
 
-## Step 3 — Finalize the specs
+## Step 3 — Mark the specs in progress
 
 For every spec the work implemented or advanced — the plan's `Specs`, or the specs you identified in Step 1 — open `<spex-dir>/specs/<spec-id>.yaml`:
 
-- If `status:` is absent or `planned`, set it to `in-progress` (add the line if absent). Never set it to `active` here — this skill doesn't write tests, so it can't know a criterion is actually done; that determination, and clearing each criterion's `is_done: false`, is `spex-test`'s job once it verifies impl+test tracing with `spex coverage`.
+- If `status:` is absent or `planned`, set it to `in-progress` (add the line if absent). Never set it to `active` here — this skill doesn't add tests, so it can't know a criterion is actually done.
 
 Touch only the `status` line — leave the rest of each spec, including `is_done`, untouched.
 
 ## Step 4 — Verify
 
-Run formatters and linters, and run the existing test suite to confirm the change didn't break anything.
+Run formatters, linters, and only the existing tests related to the change (those covering the changed code), not the whole test suite. Skip tests when there are none. For each failing test, compare it with the spec: update the test when the spec or the request now requires different behavior, otherwise fix the implementation. Never change a test only to make it pass.
 
 Prove the work respects the governing rules:
 
@@ -69,38 +69,17 @@ Prove the work respects the governing rules:
 spex check --package <package-a> <package-b>
 ```
 
-Prove the work completes the governing specs:
-
-```sh
-spex coverage
-```
-
-A missing `test` for a criterion you just annotated is expected here — `spex-test` adds it next. Any other gap is yours to fix.
-
-## Step 5 — Delete the plan
-
-### With a plan
-
-Once every step and task in the plan is `completed`, delete the plan file. A finished plan is a working document with nothing left to say — the spec, code, git and tests already record what shipped. Leaving it in the repository only pollutes future search with an obsolete artifact.
-
-If any step or task is not yet `completed` (the run stopped partway through), leave the plan file in place so work can resume later.
-
-Don't ask user for confirmation about plan deletion.
-
-### Without a plan (ad-hoc user request)
-
-Nothing to delete.
-
-## Step 6 — Report
+## Step 5 — Report
 
 Summarize the run:
 
 - Which units of work completed.
-- Which specs you set to `in-progress` (or left as-is), and which acceptance criteria `spex coverage` still shows untraced.
-- The format, lints, tests, `spex check` and `spex coverage` run outcome.
-- Whether the plan file was deleted (fully completed) or left in place (partial run).
+- Which specs you set to `in-progress` (or left as-is), and which of their acceptance criteria are not implemented yet.
+- The format, lints, related tests (or that there were none) and `spex check` run outcome.
+- Which existing tests you updated, and why.
+- Whether every step of the plan is `completed`, when there is one. Leave the plan file in place: review and testing still read it.
 
-## Step 7 — Point to the next skill
+## Step 6 — Point to the next skill
 
 Ask the user to do an optional review with `spex-review`, then to add test coverage for the change with `spex-test`.
 

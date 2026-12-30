@@ -101,7 +101,7 @@ AI:  Rules: 0 findings. Specs: 0 findings.
 You: /spex-test api-add-shopping-item
 AI:  Added shopping-notes-api/src/app.test.ts
      ✓ 4/4 acceptance criteria traced to contract, impl and test
-     Spec status: active
+     Whole test suite passes. Spec status: active
 ```
 
 <details>
@@ -128,7 +128,7 @@ contract: single
 
 Your AI writes these; you review the spec and the contract before any code is written. Every criterion is then traced to its contract, code, and test by `spec:` annotations, and `spex coverage` shows what is still missing.
 
-Tip: combine skills like `/spex-spec /spex-contract`, or run `/spex-assembly-line` to implement, review and fix in a loop, and then test.
+Tip: combine skills like `/spex-spec /spex-contract`, or run `/spex-assembly-line` to implement, review and fix in a loop, test, and complete the specs.
 
 </details>
 

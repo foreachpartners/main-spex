@@ -58,7 +58,7 @@
           },
           "is_done": {
             "type": "boolean",
-            "description": "Whether this criterion is actually done. Optional; omitting it counts as true. `spex-spec` sets it false on every criterion of a newly authored spec; `spex-test` clears it (removes the field) once `spex coverage` shows the criterion fully impl+test traced. `spex check` requires every criterion true (or absent) before a spec's status can be active."
+            "description": "Whether this criterion is actually done. Optional; omitting it counts as true. `spex-spec` sets it false on every criterion of a newly authored spec; it is cleared (the field removed) once `spex coverage` shows the criterion fully impl+test traced. `spex check` requires every criterion true (or absent) before a spec's status can be active."
           }
         },
         "oneOf": [

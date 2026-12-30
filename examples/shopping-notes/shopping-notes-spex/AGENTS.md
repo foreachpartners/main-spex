@@ -30,10 +30,12 @@ Target minimal tracing.
 
 A change isn't finished until:
 
+- The whole test suite of every affected package passes.
 - `spex check` passes (no error-severity findings) for every affected package.
 - `spex coverage` shows no gap for any spec acceptance criterion the change touches.
 - Every acceptance criterion touched carries `spec:impl <spec-id>#<ac-id>` and `spec:test <spec-id>#<ac-id>` tracing annotations, e.g. `spec:impl place-pizza-order#auth-required` and `spec:test place-pizza-order#auth-required`.
-- Every acceptance criterion `spex coverage` shows fully traced has its `is_done: false` removed, and every spec whose criteria are all done has `status: active`.
+- Every acceptance criterion `spex coverage` shows fully traced has its `is_done: false` removed, and every spec whose criteria are all done has `status: active` and is no longer listed in the `blocked_by` of other specs.
+- The plan, if there was one, is deleted once all its steps are `completed`.
 
 ## CLI commands
 
@@ -156,7 +158,7 @@ feat(orders): set status on order creation spec:ref place-pizza-order#created-or
             description: Order created
   ```
 
-- **Plan** — derived from one or more approved specs (and their contracts). Turns specs into an ordered set of steps whose tasks AI agents execute, with a status on every step and task so progress is trackable. A spec's plans live in the `spex` repository under `plans/<date>-<slug>.md`. A plan is a working document: it exists to split a large change into reviewable, resumable steps while it's in flight. Once every step is `completed`, `spex-implement` deletes the plan file — the spec, code, and tests already record what shipped, more accurately and durably than a step-by-step plan would.
+- **Plan** — derived from one or more approved specs (and their contracts). Turns specs into an ordered set of steps whose tasks AI agents execute, with a status on every step and task so progress is trackable. A spec's plans live in the `spex` repository under `plans/<date>-<slug>.md`. A plan is a working document: it exists to split a large change into reviewable, resumable steps while it's in flight. Once every step is `completed` and the change is tested, the plan file is deleted — the spec, code, and tests already record what shipped, more accurately and durably than a step-by-step plan would.
 
   ```md
   # Plan: Customer can place an order

@@ -30,10 +30,12 @@ Target minimal tracing.
 
 A change isn't finished until:
 
+- The whole test suite of every affected package passes.
 - `spex check` passes (no error-severity findings) for every affected package.
 - `spex coverage` shows no gap for any spec acceptance criterion the change touches.
 - Every acceptance criterion touched carries `spec:impl <spec-id>#<ac-id>` and `spec:test <spec-id>#<ac-id>` tracing annotations, e.g. `spec:impl place-pizza-order#auth-required` and `spec:test place-pizza-order#auth-required`.
-- Every acceptance criterion `spex coverage` shows fully traced has its `is_done: false` removed, and every spec whose criteria are all done has `status: active`.
+- Every acceptance criterion `spex coverage` shows fully traced has its `is_done: false` removed, and every spec whose criteria are all done has `status: active` and is no longer listed in the `blocked_by` of other specs.
+- The plan, if there was one, is deleted once all its steps are `completed`.
 
 ## CLI commands
 
