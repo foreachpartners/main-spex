@@ -11,6 +11,7 @@ use crate::common::{copy_project, dummy_project_fixture, run_spex, take_rules};
 const CHANGELOG: &str = include_str!("../../CHANGELOG.md");
 const CLI_VERSION: &str = env!("CARGO_PKG_VERSION");
 const PROJECT_SECTION: &str = "\n---\n\n# Project";
+const SCRATCH_GITIGNORE: &str = "scratch/.gitignore";
 const SYNCED_RULE: &str = "rules/writing-style.yaml";
 const SYNCED_RULE_SCRIPT: &str = "rules/writing-style/writing-style.sh";
 const SYNCED_SKILL: &str = ".agents/skills/spex-spec/SKILL.md";
@@ -617,4 +618,29 @@ fn update_fails_on_a_project_without_agent_root_and_changes_nothing() {
         Vec::<PathBuf>::new(),
         "a failed update must not change any file",
     );
+}
+
+#[test]
+fn update_restores_missing_scratch_gitignore_and_keeps_scratch_files() {
+    let temp_dir = tempdir().expect("create temp dir");
+    let project = Project::init(temp_dir.path());
+    let written_by_init = project.read(SCRATCH_GITIGNORE);
+    project.write("scratch/report.md", "# Report\n");
+    project.remove(SCRATCH_GITIGNORE);
+
+    project.update();
+
+    assert_eq!(project.read(SCRATCH_GITIGNORE), written_by_init);
+    assert_eq!(project.read("scratch/report.md"), "# Report\n");
+}
+
+#[test]
+fn update_keeps_existing_scratch_gitignore() {
+    let temp_dir = tempdir().expect("create temp dir");
+    let project = Project::init(temp_dir.path());
+    project.write(SCRATCH_GITIGNORE, "*.log\n");
+
+    project.update();
+
+    assert_eq!(project.read(SCRATCH_GITIGNORE), "*.log\n");
 }

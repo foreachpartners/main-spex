@@ -2,6 +2,10 @@
 
 Public-facing and major changes to spex, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions match `Cargo.toml` (`cli_version` in `spex.yaml`). `spex update` prints the entries newer than the version it's updating from.
 
+## [0.41.0] - Unreleased
+
+- Added a gitignored `scratch/` folder in the spex directory for temporary files you want to open but not commit.
+
 ## [0.40.0] - 2026-12-29
 
 - Added an optional `data` field to acceptance criteria for details of the criterion, for example structured data with deep nesting.

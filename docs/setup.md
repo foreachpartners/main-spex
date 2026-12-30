@@ -65,7 +65,7 @@ shopping-notes/                    project root
     AGENTS.md
     .agents/skills/
     .claude/skills -> ../.agents/skills
-    docs/  schemas/  rules/  specs/  plans/  contracts/
+    docs/  schemas/  rules/  specs/  plans/  contracts/  scratch/
 ```
 
 In `single-repo` and `monorepo`, you get a `spex/` folder, and `AGENTS.md`, `.agents` and `.claude` in the repository root. Existing ones are kept.

@@ -4,7 +4,7 @@ use std::path::Path;
 use include_dir::{Dir, DirEntry};
 use serde_yaml_ng::Value;
 
-use crate::commands::init::scaffold::copy_schemas;
+use crate::commands::init::scaffold::{copy_schemas, create_scratch_dir};
 use crate::error::Result;
 use crate::rule::RULES_DIR;
 use crate::support::bundled_agents::bundled_agents_md;
@@ -22,6 +22,7 @@ const SKILL_FILE: &str = "SKILL.md";
 
 pub fn sync_templates(spex_dir: &Path, agent_root: &Path) -> Result<()> {
     copy_schemas(spex_dir)?;
+    create_scratch_dir(spex_dir)?;
     sync_rules(spex_dir)?;
     sync_skills(agent_root)?;
     sync_agents_md(agent_root)

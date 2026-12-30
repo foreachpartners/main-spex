@@ -10,6 +10,7 @@ Syncs the project's spex files with the latest versions shipped in the installed
 - MUST rewrite a bundled rule, and its scripts, already present locally only when it's set `sync_with_upstream: true` or absent which defaults to true; a local rule with `sync_with_upstream: false` is left untouched, so consumers can override a global rule.
 - MUST NOT deploy a bundled rule missing locally, so a deleted or never taken rule stays out of the project; a project takes a rule from the [rules library](../rule/rules-library-rule.md) with [`spex lib rules --copy`](spex-lib-cli-cmd.md).
 - MUST rewrite the managed section of the agent root's `AGENTS.md`, everything above the `# Project` marker, preserving everything from that marker onward.
+- MUST create `scratch/.gitignore` in the spex directory when it is missing, and never change an existing one or any other file in `scratch/`.
 - MUST overwrite managed files only.
 - MUST update `cli_version` in `spex.yaml` to the installed binary's version.
 - MUST print the `CHANGELOG.md` entries newer than the previous `cli_version`, newest first; print nothing if there are none, and every entry if the previous `cli_version` is not found in the changelog.

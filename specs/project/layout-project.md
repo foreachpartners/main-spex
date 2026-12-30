@@ -13,6 +13,7 @@ A project uses one of three layouts, chosen at `spex init` and recorded as `layo
 - MUST make one git repository hold several packages in `monorepo`, whose root is the agent root and whose spex directory is its `spex/` folder.
 - MUST list in `packages` each package in `monorepo`, at its path inside the repository.
 - MUST hold in the spex directory `spex.yaml`, the specs, rules (with their scripts), schemas, docs, plans, and the contracts shared across packages.
+- MUST hold in the spex directory a `scratch/` folder for temporary files kept for the user, such as reports, exports, and drafts, whose own `.gitignore` ignores everything in it except that `.gitignore`, so the folder is in every clone and its files are never committed.
 - MUST hold in the agent root `AGENTS.md` and the skills in `.agents/skills/`.
 - MUST link `.claude/skills` to `.agents/skills` so different agent tools detect the same skills: `.claude` is a real directory that keeps its own files (such as its settings), and only `.claude/skills` is a symlink to `../.agents/skills`.
 - MUST resolve every location from `spex.yaml` once it is found, never from folder names: the spex directory is the directory holding it, and the agent root is its `agent_root`.

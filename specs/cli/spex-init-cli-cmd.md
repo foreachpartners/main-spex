@@ -11,6 +11,7 @@ Initializes the spex directory for a project in one of the three [layouts](../pr
 - MUST copy bundled `spex.yaml` in spex directory and replace `unknown` for chosen `project_name`, the installed CLI's version as `cli_version`, the chosen `layout`, `agent_root` (`.` in `multi-repo`, `..` otherwise), `package_name` as the spex directory name (`<project-name>-spex` in `multi-repo`, `spex` otherwise), and keep its `prd: docs/prd.md` and `project_short_name: unknown`, which the `spex-setup` skill fills.
 - MUST write the bundled templates into the spex directory as is: schemas.
 - MUST create empty `docs/`, `rules/`, `specs/`, `plans/`, and `contracts/` folders in spex dir.
+- MUST create in spex dir a `scratch/` folder holding only its `.gitignore`, as [layout-project.md](../project/layout-project.md) defines it, and leave the project's other `.gitignore` files unchanged.
 - MUST NOT write any rule: the [rules library](../rule/rules-library-rule.md) holds them, and the `spex-setup` skill takes the ones that fit each package.
 - MUST write, in the agent root, an `AGENTS.md`.
 - MUST write `<project-name>.code-workspace` in `multi-repo` only, seeded from the bundled template with a folder for the spex repository only.
@@ -35,7 +36,7 @@ shopping-notes/                  project root
     AGENTS.md
     .agents/skills/
     .claude/skills -> ../.agents/skills
-    docs/  schemas/  rules/  specs/  plans/  contracts/
+    docs/  schemas/  rules/  specs/  plans/  contracts/  scratch/
 ```
 
 ### single-repo
@@ -48,7 +49,7 @@ snake-game/                           project root, agent root
   src/
   spex/                          spex directory
     spex.yaml
-    docs/  schemas/  rules/  specs/  plans/  contracts/
+    docs/  schemas/  rules/  specs/  plans/  contracts/  scratch/
 ```
 
 ### monorepo
@@ -62,5 +63,5 @@ shopping-notes/                  project root, agent root
   apps/frontend/
   spex/                          spex directory
     spex.yaml
-    docs/  schemas/  rules/  specs/  plans/  contracts/
+    docs/  schemas/  rules/  specs/  plans/  contracts/  scratch/
 ```

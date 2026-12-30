@@ -102,6 +102,8 @@
 
 - **Spex directory** (spex dir) — the directory holding `spex.yaml`, the specs, rules, schemas, docs, plans, and the contracts shared across packages. It is the spex repository in a multi-repo project, and the `spex/` folder at the repository root in a single-repo or monorepo project. It is itself a package of the project in every layout.
 
+- **Scratch folder** (scratch) — the `scratch/` folder in the spex directory, for temporary files a person wants to open but not commit, such as reports, exports, and drafts. Gitignored, so its files stay on the local machine. When a person says "scratch", they mean this folder, not the system's `/tmp` or an agent's own scratchpad. Never a source of truth: nothing committed may depend on its files.
+
 - **Package** — one deliverable part of the project that spex manages (`spex`, `api`, `frontend`, `mobile`, `infra`, `docs`, and so on), with its own code, tests, contracts, and rules. In a multi-repo project each package is its own git repository inside the project root, so access can be granted per repository and one Spec ID can trace across many of them. In a monorepo each package is a folder of the repository, listed in `spex.yaml` without being a git repository of its own; in a single-repo project the one repository is the single package. Not a dependency or a package published to a registry. Always call these packages, or by a more specific role (service, mobile, infra, docs).
 
 - **Package name** — the identifier of a package, taken from the name of its folder inside the project root; in a single-repo project, the project name.

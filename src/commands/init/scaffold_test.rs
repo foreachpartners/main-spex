@@ -92,4 +92,18 @@ mod tests_unit {
         );
         assert!(!spex_dir.path().join("CLAUDE.md").exists());
     }
+
+    #[test]
+    fn scaffold_creates_scratch_with_only_its_gitignore() {
+        let spex_dir = tempdir().expect("create spex dir");
+
+        scaffold(spex_dir.path(), spex_dir.path()).expect("scaffold");
+
+        let scratch = spex_dir.path().join("scratch");
+        assert_eq!(
+            fs::read_to_string(scratch.join(".gitignore")).expect("read scratch .gitignore"),
+            "*\n!.gitignore\n"
+        );
+        assert_eq!(fs::read_dir(&scratch).expect("read scratch").count(), 1);
+    }
 }

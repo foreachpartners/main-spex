@@ -128,7 +128,15 @@ fn init_single_repo_keeps_the_package_files_and_checks_without_errors() {
     assert!(config.contains("package_short_name: spex\n"), "{config}");
     assert!(config.contains("path: .\n"), "{config}");
 
-    for folder in ["rules", "schemas", "docs", "specs", "plans", "contracts"] {
+    for folder in [
+        "rules",
+        "schemas",
+        "docs",
+        "specs",
+        "plans",
+        "contracts",
+        "scratch",
+    ] {
         assert!(
             project.join("spex").join(folder).is_dir(),
             "missing spex/{folder}"

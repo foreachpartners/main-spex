@@ -16,6 +16,7 @@ Run `spex info` for the project configuration. Its `spex_dir` is the directory t
 - `schemas/` - schema: the JSON Schemas `spex check` validates `spex.yaml`, each package's `spex.package.yaml`, specs, rules, and plans against.
 - `contracts/` - contract: interface definitions (OpenAPI, `.proto`, GraphQL SDL, AsyncAPI) shared across packages. A contract file's location is user-owned — most commonly inside the owning package itself — and recorded in `spex.yaml`; the spex directory's `contracts/` folder is only a convention for contracts genuinely shared across packages.
 - `plans/` - plan: temporary implementation plan derived from approved spec and contract to plan and track huge task split in multiple steps. Deleted after completion.
+- `scratch/` - scratch folder: gitignored temporary files the user wants to open but not commit, such as reports, exports, and drafts. Never a source of truth.
 
 ---
 
